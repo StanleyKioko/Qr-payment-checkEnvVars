@@ -1,0 +1,52 @@
+# Environment Variables Checker
+
+A simple utility to validate required M-Pesa environment variables for QR payment integration.
+
+## Description
+
+This module provides a function to check that all required environment variables are set before running your M-Pesa integration. It helps prevent runtime errors by validating configuration upfront.
+
+## Required Environment Variables
+
+The following environment variables must be set:
+
+- `MPESA_CONSUMER_KEY` - Your M-Pesa API consumer key
+- `MPESA_CONSUMER_SECRET` - Your M-Pesa API consumer secret  
+- `MPESA_SHORTCODE` - Your M-Pesa business shortcode
+- `MPESA_PASSKEY` - Your M-Pesa Lipa Na M-Pesa passkey
+- `SERVER_URL` - Your server callback URL
+
+## Usage
+
+```javascript
+const { checkEnvVars } = require('./checkenvars');
+
+// Check environment variables before proceeding
+try {
+  checkEnvVars();
+  console.log('All required environment variables are set!');
+  // Proceed with your M-Pesa integration
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
+}
+```
+
+## Error Handling
+
+If any required environment variables are missing, the function throws an error with details about which variables need to be set.
+
+## Setup
+
+1. Create a `.env` file in your project root
+2. Add all required environment variables with their respective values
+3. Load environment variables using a package like `dotenv` before calling `checkEnvVars()`
+
+```bash
+npm install dotenv
+```
+
+```javascript
+require('dotenv').config();
+const { checkEnvVars } = require('./checkenvars');
+```
